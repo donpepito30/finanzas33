@@ -1,18 +1,30 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Clock, Calendar, ChevronRight, ArrowLeft } from 'lucide-react';
+import { Clock, Calendar, ChevronRight, ArrowLeft, User } from 'lucide-react';
 import { articles, getArticleBySlug, getRelatedArticles } from '@/lib/articles';
 import Sidebar from '@/components/Sidebar';
+
+const articleImages = [
+  '/images/article-1.jpg',
+  '/images/article-2.jpg',
+  '/images/article-3.jpg',
+  '/images/article-4.jpg',
+  '/images/article-5.jpg',
+  '/images/article-6.jpg',
+];
+
+function getArticleImage(slug: string): string {
+  const index = articles.findIndex(a => a.slug === slug);
+  return articleImages[(index % articleImages.length)];
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return articles.map((article) => ({
-    slug: article.slug,
-  }));
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -32,6 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: ['Carlos Mendoza'],
       tags: [article.category, article.keyword],
       locale: 'es_ES',
+      images: [{ url: getArticleImage(slug), width: 1344, height: 768 }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -44,38 +57,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BlogArticle({ params }: PageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-
-  if (!article) {
-    notFound();
-  }
+  if (!article) notFound();
 
   const relatedArticles = getRelatedArticles(article.slug, article.category, 3);
+  const imageUrl = getArticleImage(slug);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: article.title,
     description: article.metaDescription,
-    author: {
-      '@type': 'Person',
-      name: 'Carlos Mendoza',
-      jobTitle: 'Analista Financiero',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Finanzas Claras Hoy',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://finanzasclarashoy.com/images/logo.svg',
-      },
-    },
+    author: { '@type': 'Person', name: 'Carlos Mendoza', jobTitle: 'Analista Financiero' },
+    publisher: { '@type': 'Organization', name: 'Finanzas Claras Hoy', logo: { '@type': 'ImageObject', url: 'https://finanzasclarashoy.com/images/logo.png' } },
     datePublished: article.date,
     dateModified: article.date,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://finanzasclarashoy.com/blog/${article.slug}`,
-    },
-    image: `https://finanzasclarashoy.com/images/article-1.jpg`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://finanzasclarashoy.com/blog/${article.slug}` },
+    image: `https://finanzasclarashoy.com${imageUrl}`,
     keywords: article.keyword,
     articleSection: article.category,
     inLanguage: 'es',
@@ -85,121 +82,103 @@ export default async function BlogArticle({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Inicio',
-        item: 'https://finanzasclarashoy.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: article.category,
-        item: `https://finanzasclarashoy.com/?categoria=${article.category}`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: article.title,
-        item: `https://finanzasclarashoy.com/blog/${article.slug}`,
-      },
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://finanzasclarashoy.com' },
+      { '@type': 'ListItem', position: 2, name: article.category, item: `https://finanzasclarashoy.com/?categoria=${encodeURIComponent(article.category)}` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: `https://finanzasclarashoy.com/blog/${article.slug}` },
     ],
   };
 
-  const categoryColors: Record<string, string> = {
-    'Inversión': 'bg-emerald-100 text-emerald-700',
-    'Ahorro': 'bg-amber-100 text-amber-700',
-    'Mercados': 'bg-blue-100 text-blue-700',
-    'Crypto': 'bg-purple-100 text-purple-700',
+  const categoryStyles: Record<string, { bg: string; text: string }> = {
+    'Inversión': { bg: 'bg-emerald-50', text: 'text-emerald-700' },
+    'Ahorro': { bg: 'bg-amber-50', text: 'text-amber-700' },
+    'Mercados': { bg: 'bg-blue-50', text: 'text-blue-700' },
+    'Crypto': { bg: 'bg-purple-50', text: 'text-purple-700' },
   };
-  const colorClass = categoryColors[article.category] || 'bg-slate-100 text-slate-700';
+  const style = categoryStyles[article.category] || { bg: 'bg-slate-50', text: 'text-slate-700' };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex items-center gap-2 text-sm text-slate-500 flex-wrap">
-            <li>
-              <Link href="/" className="hover:text-emerald-600 transition-colors">Inicio</Link>
-            </li>
-            <li><ChevronRight className="w-4 h-4" /></li>
-            <li>
-              <Link
-                href={`/?categoria=${encodeURIComponent(article.category)}`}
-                className="hover:text-emerald-600 transition-colors"
-              >
-                {article.category}
-              </Link>
-            </li>
-            <li><ChevronRight className="w-4 h-4" /></li>
-            <li className="text-slate-700 font-medium truncate max-w-xs" aria-current="page">
-              {article.title}
-            </li>
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex items-center gap-1.5 text-sm text-slate-400 flex-wrap">
+            <li><Link href="/" className="hover:text-emerald-600 transition-colors">Inicio</Link></li>
+            <li><ChevronRight className="w-3.5 h-3.5" /></li>
+            <li><Link href={`/?categoria=${encodeURIComponent(article.category)}`} className="hover:text-emerald-600 transition-colors">{article.category}</Link></li>
+            <li><ChevronRight className="w-3.5 h-3.5" /></li>
+            <li className="text-slate-700 font-medium truncate max-w-[200px] sm:max-w-xs" aria-current="page">{article.title}</li>
           </ol>
         </nav>
 
-        {/* Back link */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-emerald-600 transition-colors mb-6"
-        >
-          <ArrowLeft className="w-4 h-4" />
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-emerald-600 transition-colors mb-8 group">
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Volver al inicio
         </Link>
 
-        {/* Article Header */}
-        <header className="mb-10">
-          <span className={`inline-block px-3 py-1 rounded-lg text-xs font-semibold ${colorClass} mb-4`}>
-            {article.category}
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
-            {article.title}
-          </h1>
-          <p className="mt-4 text-lg text-slate-500 max-w-3xl">
-            {article.metaDescription}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-slate-400">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-                <span className="text-white text-xs font-bold">CM</span>
-              </div>
-              <div>
-                <span className="text-slate-700 font-medium">Carlos Mendoza</span>
-                <span className="text-slate-400"> · Analista Financiero</span>
-              </div>
+        {/* Article Hero Image */}
+        <div className="relative rounded-2xl overflow-hidden aspect-[21/9] mb-10 shadow-xl">
+          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${imageUrl})` }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+            <span className={`inline-block px-3 py-1 rounded-lg text-xs font-bold ${style.bg} ${style.text} mb-3`}>
+              {article.category}
+            </span>
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight max-w-4xl">
+              {article.title}
+            </h1>
+          </div>
+        </div>
+
+        {/* Meta bar */}
+        <div className="flex flex-wrap items-center gap-4 mb-8 pb-8 border-b border-slate-100">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-xl gradient-emerald-navy flex items-center justify-center shadow-lg shadow-emerald-500/15">
+              <User className="w-5 h-5 text-white" />
             </div>
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4" />
-              {new Date(article.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4" />
-              {article.readTime}
+            <div>
+              <p className="text-slate-900 font-semibold text-sm">Carlos Mendoza</p>
+              <p className="text-slate-400 text-xs">Analista Financiero · CFA</p>
             </div>
           </div>
-        </header>
+          <div className="flex items-center gap-1.5 text-slate-400 text-sm">
+            <Calendar className="w-4 h-4" />
+            {new Date(article.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </div>
+          <div className="flex items-center gap-1.5 text-slate-400 text-sm">
+            <Clock className="w-4 h-4" />
+            {article.readTime}
+          </div>
+        </div>
 
         {/* Content + Sidebar */}
         <div className="flex flex-col lg:flex-row gap-10">
-          {/* Article Content */}
           <article className="flex-1 min-w-0">
-            <div
-              className="glass-card rounded-2xl p-6 sm:p-8 lg:p-10 prose-article"
-              dangerouslySetInnerHTML={{ __html: article.content }}
-            />
+            <div className="glass-card-premium rounded-2xl p-6 sm:p-8 lg:p-10 prose-article" dangerouslySetInnerHTML={{ __html: article.content }} />
+
+            {/* Related Articles Bottom */}
+            {relatedArticles.length > 0 && (
+              <div className="mt-10 glass-card-premium rounded-2xl p-6 sm:p-8">
+                <h3 className="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
+                  <span className="w-6 h-0.5 gradient-accent rounded-full" />
+                  Te puede interesar
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {relatedArticles.map((related) => (
+                    <Link key={related.slug} href={`/blog/${related.slug}`} className="group block">
+                      <div className="p-4 rounded-xl hover:bg-emerald-50/80 transition-all duration-200 border border-transparent hover:border-emerald-200">
+                        <h4 className="text-sm font-semibold text-slate-800 group-hover:text-emerald-700 transition-colors line-clamp-2 leading-snug">{related.title}</h4>
+                        <p className="text-xs text-slate-400 mt-2">{related.readTime}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </article>
 
-          {/* Sidebar */}
           <div className="w-full lg:w-80 xl:w-96 shrink-0">
             <Sidebar article={article} relatedArticles={relatedArticles} />
           </div>

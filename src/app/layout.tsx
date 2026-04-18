@@ -11,6 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://finanzasclarashoy.com"),
   title: {
     default: "Finanzas Claras Hoy - Educación Financiera, Inversión y Ahorro",
     template: "%s | Finanzas Claras Hoy",
