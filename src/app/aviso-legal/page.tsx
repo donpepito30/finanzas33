@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 export default function AvisoLegal() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-emerald-600 transition-colors mb-8">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-emerald-700 transition-colors mb-8">
         <ArrowLeft className="w-4 h-4" />
         Volver al inicio
       </Link>
-      <article className="glass-card rounded-2xl p-8 sm:p-10">
+      <article className="bg-white border border-slate-100 shadow-sm rounded-2xl p-8 sm:p-10">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-8">Aviso Legal</h1>
-        <p className="text-slate-500 mb-6">Última actualización: Abril 2026</p>
+        <p className="text-slate-600 mb-6">Última actualización: Abril 2026</p>
 
         <h2 className="text-xl font-bold text-emerald-700 mt-8 mb-4">1. Identidad del Titular</h2>
         <p className="text-slate-600 leading-relaxed mb-4">En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, se identifican los datos del titular de este sitio web:</p>

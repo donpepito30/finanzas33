@@ -55,7 +55,7 @@ export default function Presupuesto503020() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <Link href="/calculadoras" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-emerald-600 transition-colors mb-8">
+      <Link href="/calculadoras" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-emerald-700 transition-colors mb-8">
         <ArrowLeft className="w-4 h-4" />
         Volver a calculadoras
       </Link>
@@ -67,13 +67,13 @@ export default function Presupuesto503020() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">
           Presupuesto 50/30/20
         </h1>
-        <p className="text-slate-500 max-w-xl mx-auto">
+        <p className="text-slate-600 max-w-xl mx-auto">
           Organiza tus ingresos con la popular regla 50/30/20: 50% necesidades, 30% deseos y 20% ahorro.
         </p>
       </div>
 
       {/* Input */}
-      <div className="glass-card rounded-2xl p-6 sm:p-8 mb-6">
+      <div className="bg-white border border-slate-100 shadow-sm rounded-2xl p-6 sm:p-8 mb-6">
         <div className="max-w-md mx-auto space-y-3">
           <Label htmlFor="ingreso" className="flex items-center gap-2 text-sm font-medium text-slate-700 justify-center">
             <Calculator className="w-4 h-4 text-violet-600" />
@@ -116,7 +116,7 @@ export default function Presupuesto503020() {
         {categories.map((cat) => {
           const Icon = cat.icon;
           return (
-            <div key={cat.label} className={`glass-card rounded-2xl p-5 sm:p-6 ring-2 ${cat.ringColor}`}>
+            <div key={cat.label} className={`bg-white border border-slate-100 shadow-sm rounded-2xl p-5 sm:p-6 ring-2 ${cat.ringColor}`}>
               <div className={`w-10 h-10 rounded-xl ${cat.bgColor} flex items-center justify-center mb-4`}>
                 <Icon className={`w-5 h-5 ${cat.textColor}`} />
               </div>
@@ -127,7 +127,7 @@ export default function Presupuesto503020() {
               </div>
               <p className="text-sm font-semibold text-slate-700">{cat.label}</p>
               <p className={`text-sm font-bold ${cat.textColor} mb-3`}>{cat.percentage}</p>
-              <p className="text-xs text-slate-500 leading-relaxed">{cat.description}</p>
+              <p className="text-xs text-slate-600 leading-relaxed">{cat.description}</p>
             </div>
           );
         })}
@@ -135,10 +135,10 @@ export default function Presupuesto503020() {
 
       {/* Summary */}
       {ingreso > 0 && (
-        <div className="glass-card rounded-2xl p-6 mt-6 text-center">
-          <p className="text-sm text-slate-500 mb-1">Total ingreso mensual</p>
+        <div className="bg-white border border-slate-100 shadow-sm rounded-2xl p-6 mt-6 text-center">
+          <p className="text-sm text-slate-600 mb-1">Total ingreso mensual</p>
           <p className="text-2xl font-extrabold text-slate-900">{formatCurrency(ingreso)}</p>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             {formatCurrency(necesidades)} + {formatCurrency(deseos)} + {formatCurrency(ahorro)} = {formatCurrency(ingreso)}
           </p>
         </div>

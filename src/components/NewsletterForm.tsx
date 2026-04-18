@@ -8,12 +8,12 @@ export default function NewsletterForm({ className = '' }: { className?: string 
           type="email"
           placeholder="tu@email.com"
           required
-          className="flex-1 px-4 py-3 rounded-xl border-0 focus:ring-2 focus:ring-emerald-300 outline-none text-sm text-slate-900"
+          className="flex-1 px-4 py-3.5 rounded-xl border-2 border-white/30 bg-white/15 backdrop-blur-sm focus:ring-2 focus:ring-amber-400 focus:border-white/50 outline-none text-sm text-white placeholder-emerald-100/60"
           aria-label="Email"
         />
         <button
           type="submit"
-          className="px-6 py-3 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition-colors text-sm whitespace-nowrap"
+          className="px-6 py-3.5 bg-white text-emerald-800 font-bold rounded-xl hover:bg-amber-50 transition-colors text-sm whitespace-nowrap shadow-md"
         >
           Suscribirme
         </button>

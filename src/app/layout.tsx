@@ -46,7 +46,7 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning>
       <body
         className={`${inter.variable} font-sans antialiased`}
-        style={{ backgroundColor: '#F8FAFC' }}
+        style={{ backgroundColor: '#F0F4F8' }}
       >
         <div className="min-h-screen flex flex-col">
           <Header />

@@ -33,7 +33,7 @@ export default function InteresCompuesto() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <Link href="/calculadoras" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-emerald-600 transition-colors mb-8">
+      <Link href="/calculadoras" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-emerald-700 transition-colors mb-8">
         <ArrowLeft className="w-4 h-4" />
         Volver a calculadoras
       </Link>
@@ -45,14 +45,14 @@ export default function InteresCompuesto() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">
           Calculadora de Interés Compuesto
         </h1>
-        <p className="text-slate-500 max-w-xl mx-auto">
+        <p className="text-slate-600 max-w-xl mx-auto">
           Descubre cuánto crecerá tu dinero con aportaciones mensuales regulares y el poder del interés compuesto.
         </p>
       </div>
 
       <div className="grid lg:grid-cols-5 gap-6">
         {/* Inputs */}
-        <div className="lg:col-span-3 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="lg:col-span-3 bg-white border border-slate-100 shadow-sm rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <Label htmlFor="aportacion" className="flex items-center gap-2 text-sm font-medium text-slate-700">
               <Wallet className="w-4 h-4 text-emerald-600" />
@@ -119,7 +119,7 @@ export default function InteresCompuesto() {
                   />
                 )}
               </div>
-              <div className="flex justify-between mt-2 text-xs text-slate-500">
+              <div className="flex justify-between mt-2 text-xs text-slate-600">
                 <span className="flex items-center gap-1">
                   <span className="w-3 h-3 rounded-sm bg-emerald-500 inline-block" />
                   Aportado: {formatCurrency(totalInvertido)}
@@ -137,35 +137,35 @@ export default function InteresCompuesto() {
 
         {/* Results */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="glass-card rounded-2xl p-6 text-center">
-            <p className="text-sm font-medium text-slate-500 mb-1">Saldo final</p>
+          <div className="bg-white border border-slate-100 shadow-sm rounded-2xl p-6 text-center">
+            <p className="text-sm font-medium text-slate-600 mb-1">Saldo final</p>
             <p className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
               {formatCurrency(saldoFinal)}
             </p>
           </div>
 
-          <div className="glass-card rounded-xl p-5 flex items-center gap-4">
+          <div className="bg-white border border-slate-100 shadow-sm rounded-xl p-5 flex items-center gap-4">
             <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
-              <p className="text-sm text-slate-500">Total invertido</p>
+              <p className="text-sm text-slate-600">Total invertido</p>
               <p className="text-lg font-bold text-slate-900">{formatCurrency(totalInvertido)}</p>
             </div>
           </div>
 
-          <div className="glass-card rounded-xl p-5 flex items-center gap-4">
+          <div className="bg-white border border-slate-100 shadow-sm rounded-xl p-5 flex items-center gap-4">
             <div className="w-10 h-10 rounded-lg bg-teal-100 flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5 text-teal-600" />
             </div>
             <div>
-              <p className="text-sm text-slate-500">Intereses generados</p>
+              <p className="text-sm text-slate-600">Intereses generados</p>
               <p className="text-lg font-bold text-teal-600">{formatCurrency(interesesGanados)}</p>
             </div>
           </div>
 
-          <div className="glass-card rounded-xl p-5">
-            <p className="text-sm text-slate-500 mb-1">Porcentaje de crecimiento</p>
+          <div className="bg-white border border-slate-100 shadow-sm rounded-xl p-5">
+            <p className="text-sm text-slate-600 mb-1">Porcentaje de crecimiento</p>
             <p className="text-2xl font-extrabold text-slate-900">
               {totalInvertido > 0 ? (((saldoFinal - totalInvertido) / totalInvertido) * 100).toFixed(1) : '0'}%
             </p>

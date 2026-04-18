@@ -89,12 +89,12 @@ export default async function BlogArticle({ params }: PageProps) {
   };
 
   const categoryStyles: Record<string, { bg: string; text: string }> = {
-    'Inversión': { bg: 'bg-emerald-50', text: 'text-emerald-700' },
-    'Ahorro': { bg: 'bg-amber-50', text: 'text-amber-700' },
-    'Mercados': { bg: 'bg-blue-50', text: 'text-blue-700' },
-    'Crypto': { bg: 'bg-purple-50', text: 'text-purple-700' },
+    'Inversión': { bg: 'bg-emerald-100', text: 'text-emerald-800' },
+    'Ahorro': { bg: 'bg-amber-100', text: 'text-amber-800' },
+    'Mercados': { bg: 'bg-blue-100', text: 'text-blue-800' },
+    'Crypto': { bg: 'bg-purple-100', text: 'text-purple-800' },
   };
-  const style = categoryStyles[article.category] || { bg: 'bg-slate-50', text: 'text-slate-700' };
+  const style = categoryStyles[article.category] || { bg: 'bg-slate-100', text: 'text-slate-800' };
 
   return (
     <>
@@ -104,16 +104,16 @@ export default async function BlogArticle({ params }: PageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-1.5 text-sm text-slate-400 flex-wrap">
-            <li><Link href="/" className="hover:text-emerald-600 transition-colors">Inicio</Link></li>
+          <ol className="flex items-center gap-1.5 text-sm text-slate-600 flex-wrap">
+            <li><Link href="/" className="hover:text-emerald-700 transition-colors">Inicio</Link></li>
             <li><ChevronRight className="w-3.5 h-3.5" /></li>
-            <li><Link href={`/?categoria=${encodeURIComponent(article.category)}`} className="hover:text-emerald-600 transition-colors">{article.category}</Link></li>
+            <li><Link href={`/?categoria=${encodeURIComponent(article.category)}`} className="hover:text-emerald-700 transition-colors">{article.category}</Link></li>
             <li><ChevronRight className="w-3.5 h-3.5" /></li>
-            <li className="text-slate-700 font-medium truncate max-w-[200px] sm:max-w-xs" aria-current="page">{article.title}</li>
+            <li className="text-slate-800 font-medium truncate max-w-[200px] sm:max-w-xs" aria-current="page">{article.title}</li>
           </ol>
         </nav>
 
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-emerald-600 transition-colors mb-8 group">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-emerald-700 transition-colors mb-8 group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Volver al inicio
         </Link>
@@ -133,21 +133,21 @@ export default async function BlogArticle({ params }: PageProps) {
         </div>
 
         {/* Meta bar */}
-        <div className="flex flex-wrap items-center gap-4 mb-8 pb-8 border-b border-slate-100">
+        <div className="flex flex-wrap items-center gap-4 mb-8 pb-8 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl gradient-emerald-navy flex items-center justify-center shadow-lg shadow-emerald-500/15">
+            <div className="w-10 h-10 rounded-xl gradient-emerald-navy flex items-center justify-center shadow-md">
               <User className="w-5 h-5 text-white" />
             </div>
             <div>
               <p className="text-slate-900 font-semibold text-sm">Carlos Mendoza</p>
-              <p className="text-slate-400 text-xs">Analista Financiero · CFA</p>
+              <p className="text-slate-600 text-xs">Analista Financiero · CFA</p>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 text-slate-400 text-sm">
+          <div className="flex items-center gap-1.5 text-slate-600 text-sm">
             <Calendar className="w-4 h-4" />
             {new Date(article.date).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
           </div>
-          <div className="flex items-center gap-1.5 text-slate-400 text-sm">
+          <div className="flex items-center gap-1.5 text-slate-600 text-sm">
             <Clock className="w-4 h-4" />
             {article.readTime}
           </div>
@@ -156,11 +156,11 @@ export default async function BlogArticle({ params }: PageProps) {
         {/* Content + Sidebar */}
         <div className="flex flex-col lg:flex-row gap-10">
           <article className="flex-1 min-w-0">
-            <div className="glass-card-premium rounded-2xl p-6 sm:p-8 lg:p-10 prose-article" dangerouslySetInnerHTML={{ __html: article.content }} />
+            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 prose-article border border-slate-100 shadow-sm" dangerouslySetInnerHTML={{ __html: article.content }} />
 
             {/* Related Articles Bottom */}
             {relatedArticles.length > 0 && (
-              <div className="mt-10 glass-card-premium rounded-2xl p-6 sm:p-8">
+              <div className="mt-10 bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm">
                 <h3 className="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
                   <span className="w-6 h-0.5 gradient-accent rounded-full" />
                   Te puede interesar
@@ -168,9 +168,9 @@ export default async function BlogArticle({ params }: PageProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {relatedArticles.map((related) => (
                     <Link key={related.slug} href={`/blog/${related.slug}`} className="group block">
-                      <div className="p-4 rounded-xl hover:bg-emerald-50/80 transition-all duration-200 border border-transparent hover:border-emerald-200">
-                        <h4 className="text-sm font-semibold text-slate-800 group-hover:text-emerald-700 transition-colors line-clamp-2 leading-snug">{related.title}</h4>
-                        <p className="text-xs text-slate-400 mt-2">{related.readTime}</p>
+                      <div className="p-4 rounded-xl hover:bg-emerald-50 transition-all duration-200 border border-slate-100 hover:border-emerald-200">
+                        <h4 className="text-sm font-semibold text-slate-800 group-hover:text-emerald-800 transition-colors line-clamp-2 leading-snug">{related.title}</h4>
+                        <p className="text-xs text-slate-600 mt-2">{related.readTime}</p>
                       </div>
                     </Link>
                   ))}
