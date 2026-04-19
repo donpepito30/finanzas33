@@ -2,15 +2,6 @@ import Link from 'next/link';
 import { Clock, ArrowRight } from 'lucide-react';
 import type { Article } from '@/lib/articles';
 
-const articleImages = [
-  '/images/article-1.jpg',
-  '/images/article-2.jpg',
-  '/images/article-3.jpg',
-  '/images/article-4.jpg',
-  '/images/article-5.jpg',
-  '/images/article-6.jpg',
-];
-
 const categoryStyles: Record<string, { bg: string; text: string; border: string }> = {
   'Inversión': { bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-300' },
   'Ahorro': { bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-amber-300' },
@@ -18,8 +9,7 @@ const categoryStyles: Record<string, { bg: string; text: string; border: string 
   'Crypto': { bg: 'bg-purple-100', text: 'text-purple-800', border: 'border-purple-300' },
 };
 
-export default function ArticleCard({ article, index }: { article: Article; index: number }) {
-  const imageUrl = articleImages[index % articleImages.length];
+export default function ArticleCard({ article }: { article: Article; index: number }) {
   const style = categoryStyles[article.category] || { bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300' };
 
   return (
@@ -28,7 +18,7 @@ export default function ArticleCard({ article, index }: { article: Article; inde
         <div className="relative overflow-hidden aspect-[16/10]">
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-            style={{ backgroundImage: `url(${imageUrl})` }}
+            style={{ backgroundImage: `url(${article.image})` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
           <div className="absolute top-3 left-3">

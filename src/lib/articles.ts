@@ -6,6 +6,7 @@ export interface Article {
   keyword: string;
   date: string;
   readTime: string;
+  image: string;
   imageAlt: string;
   content: string;
 }
@@ -16,6 +17,7 @@ export const articles: Article[] = [
   {
     slug: "invertir-bolsa-desde-cero-guia-principiantes-2026",
     title: "Cómo invertir en bolsa desde cero: Guía para principiantes (2026)",
+    image: "/images/article-invertir-bolsa.jpg",
     metaDescription: "Aprende cómo invertir en bolsa desde cero con esta guía completa 2026. 3 pasos sencillos para abrir cuenta y comprar tu primera acción. ¡Empieza hoy!",
     category: "Inversión",
     keyword: "cómo invertir en bolsa para principiantes",
@@ -57,6 +59,7 @@ export const articles: Article[] = [
   {
     slug: "que-es-roi-como-calcular-retorno-inversion",
     title: "¿Qué es el ROI y cómo calcular el retorno de inversión?",
+    image: "/images/article-roi.jpg",
     metaDescription: "Descubre qué es el ROI y aprende a calcular el retorno de inversión con fórmulas y ejemplos reales. Guía práctica para evaluar tus inversiones.",
     category: "Inversión",
     keyword: "cómo calcular el retorno de inversión",
@@ -100,6 +103,7 @@ export const articles: Article[] = [
   {
     slug: "mejores-inversiones-2026-donde-poner-dinero",
     title: "Mejores inversiones para 2026: Dónde poner tu dinero a salvo",
+    image: "/images/article-mejores-inversiones.jpg",
     metaDescription: "Conoce las mejores inversiones para 2026: Letras del Tesoro, fondos indexados, bienes raíces y depósitos. Protege y haz crecer tu dinero.",
     category: "Inversión",
     keyword: "mejores inversiones 2026",
@@ -140,6 +144,7 @@ export const articles: Article[] = [
   {
     slug: "como-afecta-inflacion-ahorros-protegerse",
     title: "¿Cómo afecta la inflación a mis ahorros y cómo protegerme?",
+    image: "/images/article-inflacion.jpg",
     metaDescription: "La inflación devora tus ahorros sin que te des cuenta. Descubre 3 activos para proteger tu dinero del alza de precios en 2026.",
     category: "Ahorro",
     keyword: "cómo proteger ahorros de la inflación 2026",
@@ -175,6 +180,7 @@ export const articles: Article[] = [
   {
     slug: "educacion-financiera-habitos-salir-deudas-rapido",
     title: "Educación financiera: 5 Hábitos para salir de deudas rápido",
+    image: "/images/article-salir-deudas.jpg",
     metaDescription: "Aprende los 5 hábitos financieros para salir de deudas rápido. Método Bola de Nieve vs Avalancha con tabla comparativa. ¡Libérate hoy!",
     category: "Ahorro",
     keyword: "cómo salir de deudas rápido",
@@ -220,6 +226,7 @@ export const articles: Article[] = [
   {
     slug: "que-son-etfs-mejor-opcion-ahorrar",
     title: "¿Qué son los ETFs y por qué son la mejor opción para ahorrar?",
+    image: "/images/article-etfs.jpg",
     metaDescription: "Entiende qué son los ETFs y por qué revolucionaron la inversión. Comparativa con fondos tradicionales y ejemplos como SPY y QQQ.",
     category: "Inversión",
     keyword: "qué son los etfs",
@@ -264,6 +271,7 @@ export const articles: Article[] = [
   {
     slug: "criptomonedas-2026-vale-pena-invertir-bitcoin",
     title: "Criptomonedas 2026: ¿Vale la pena invertir en Bitcoin hoy?",
+    image: "/images/article-bitcoin.jpg",
     metaDescription: "Análisis objetivo de Bitcoin en 2026: ¿Vale la pena invertir? Halving, ciclo de mercado y advertencias de volatilidad que debes conocer.",
     category: "Crypto",
     keyword: "vale la pena invertir en bitcoin 2026",
@@ -305,6 +313,7 @@ export const articles: Article[] = [
   {
     slug: "crear-presupuesto-mensual-regla-50-30-20",
     title: "Cómo crear un presupuesto mensual que realmente funciona (Regla 50/30/20)",
+    image: "/images/article-presupuesto.jpg",
     metaDescription: "Domina la regla 50/30/20 y crea un presupuesto mensual efectivo. Ejemplo práctico con sueldo de 2.000€ para tomar control de tus finanzas.",
     category: "Ahorro",
     keyword: "cómo hacer un presupuesto mensual",
@@ -350,6 +359,7 @@ export const articles: Article[] = [
   {
     slug: "diferencia-tarjeta-credito-debito",
     title: "¿Cuál es la diferencia entre una tarjeta de crédito y una de débito?",
+    image: "/images/article-tarjetas.jpg",
     metaDescription: "Diferencia clave entre tarjeta de crédito y débito: cuándo usar cada una, ventajas, riesgos y cuál te conviene según tu perfil financiero.",
     category: "Ahorro",
     keyword: "diferencia tarjeta crédito débito",
@@ -394,6 +404,7 @@ export const articles: Article[] = [
   {
     slug: "planes-pensiones-vs-plan-jubilacion-privado",
     title: "Planes de Pensiones vs. Plan de Jubilación Privado: ¿Cuál me conviene?",
+    image: "/images/article-pensiones.jpg",
     metaDescription: "Compara Planes de Pensiones y Planes de Jubilación Privados: fiscalidad, liquidez y riesgo. Descubre cuál es mejor para tu futuro.",
     category: "Inversión",
     keyword: "plan de pensiones o plan de jubilación",
@@ -432,6 +443,7 @@ export const articles: Article[] = [
   {
     slug: "que-es-interes-compuesto-clave-jubilarte-millonario",
     title: "¿Qué es el Interés Compuesto? La Clave para Jubilarte Millonario",
+    image: "/images/article-interes-compuesto.jpg",
     metaDescription: "El interés compuesto es la clave para construir riqueza a largo plazo. Aprende cómo 100€ al mes al 7% pueden convertirse en una fortuna.",
     category: "Inversión",
     keyword: "qué es el interés compuesto",
@@ -476,6 +488,7 @@ export const articles: Article[] = [
   {
     slug: "mejores-cuentas-ahorro-alta-rentabilidad-2026",
     title: "Mejores Cuentas de Ahorro de Alta Rentabilidad 2026",
+    image: "/images/article-cuentas-ahorro.jpg",
     metaDescription: "Ranking 2026 de las mejores cuentas de ahorro con alta rentabilidad. Sin comisiones, protegidas por FGD y con TAE competitiva.",
     category: "Ahorro",
     keyword: "cuentas de ahorro alta rentabilidad 2026",
@@ -518,6 +531,7 @@ export const articles: Article[] = [
   {
     slug: "como-diversificar-cartera-inversion-minimizar-riesgos",
     title: "Cómo diversificar tu cartera de inversión para minimizar riesgos",
+    image: "/images/article-diversificar.jpg",
     metaDescription: "Aprende a diversificar tu cartera de inversión como un profesional. Asignación por edad, activos y estrategias para minimizar riesgos.",
     category: "Inversión",
     keyword: "cómo diversificar cartera de inversión",
@@ -565,6 +579,7 @@ export const articles: Article[] = [
   {
     slug: "guia-fiscal-2026-declarar-inversiones-criptomonedas",
     title: "Guía fiscal 2026: Cómo declarar tus inversiones en criptomonedas",
+    image: "/images/article-guia-fiscal.jpg",
     metaDescription: "Obligaciones fiscales de criptomonedas en 2026: cómo declarar saldos, ganancias y pérdidas en Hacienda. Evita multas con esta guía.",
     category: "Crypto",
     keyword: "declarar criptomonedas hacienda 2026",
@@ -604,6 +619,7 @@ export const articles: Article[] = [
   {
     slug: "hipoteca-fija-vs-variable-2026-que-elegir",
     title: "Hipoteca Fija vs Variable en 2026: ¿Qué elegir con los tipos actuales?",
+    image: "/images/article-hipoteca.jpg",
     metaDescription: "Hipoteca fija o variable en 2026: análisis del Euribor actual, pros, contras y cuál elegir según tu perfil de riesgo y situación económica.",
     category: "Inversión",
     keyword: "hipoteca fija o variable 2026",
@@ -645,6 +661,7 @@ export const articles: Article[] = [
   {
     slug: "por-que-baja-bolsa-hoy-entendiendo-volatilidad",
     title: "¿Por qué está bajando la bolsa hoy? Entendiendo la volatilidad",
+    image: "/images/article-volatilidad.jpg",
     metaDescription: "Entiende por qué la bolsa baja y por qué las correcciones del 5-10% son normales. Guía para mantener la calma y no vender en pánico.",
     category: "Mercados",
     keyword: "por qué baja la bolsa hoy",
@@ -694,6 +711,7 @@ export const articles: Article[] = [
   {
     slug: "que-son-bonos-del-estado-como-comprarlos",
     title: "¿Qué son los Bonos del Estado y cómo comprarlos?",
+    image: "/images/article-bonos.jpg",
     metaDescription: "Aprende qué son los Bonos del Estado, cómo funcionan y cómo comprarlos paso a paso a través del Tesoro Público o tu bróker online.",
     category: "Inversión",
     keyword: "cómo comprar bonos del estado",
@@ -734,6 +752,7 @@ export const articles: Article[] = [
   {
     slug: "mejores-fondos-indexados-invertir-largo-plazo",
     title: "Los mejores fondos indexados para invertir a largo plazo",
+    image: "/images/article-fondos-indexados.jpg",
     metaDescription: "Los mejores fondos indexados que replican el S&P 500: Vanguard, iShares y más. Bajas comisiones y alta rentabilidad para inversores a largo plazo.",
     category: "Inversión",
     keyword: "mejores fondos indexados",
@@ -783,6 +802,7 @@ export const articles: Article[] = [
   {
     slug: "es-buen-momento-comprar-vivienda-2026",
     title: "¿Es buen momento para comprar una vivienda en 2026?",
+    image: "/images/article-comprar-vivienda.jpg",
     metaDescription: "¿Comprar vivienda en 2026? Análisis completo de oferta, demanda, precio del m2 y tipos de interés. Toma la mejor decisión para tu bolsillo.",
     category: "Mercados",
     keyword: "comprar vivienda 2026 consejos",
@@ -834,6 +854,7 @@ export const articles: Article[] = [
   {
     slug: "finanzas-autonomos-gestionar-impuestos-trimestrales",
     title: "Finanzas para autónomos: Cómo gestionar los impuestos trimestrales",
+    image: "/images/article-autonomos.jpg",
     metaDescription: "Guía para autónomos: cómo gestionar impuestos trimestrales, modelos 130 y 303, y el truco de separar el 20% para Hacienda.",
     category: "Ahorro",
     keyword: "impuestos trimestrales autónomos",

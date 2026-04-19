@@ -6,20 +6,6 @@ import { articles, getArticleBySlug, getRelatedArticles } from '@/lib/articles';
 import Sidebar from '@/components/Sidebar';
 import AdBanner from '@/components/AdBanner';
 
-const articleImages = [
-  '/images/article-1.jpg',
-  '/images/article-2.jpg',
-  '/images/article-3.jpg',
-  '/images/article-4.jpg',
-  '/images/article-5.jpg',
-  '/images/article-6.jpg',
-];
-
-function getArticleImage(slug: string): string {
-  const index = articles.findIndex(a => a.slug === slug);
-  return articleImages[(index % articleImages.length)];
-}
-
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -45,12 +31,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: ['Carlos Mendoza'],
       tags: [article.category, article.keyword],
       locale: 'es_ES',
-      images: [{ url: getArticleImage(slug), width: 1344, height: 768 }],
+      images: [{ url: article.image, width: 1344, height: 768 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
       description: article.metaDescription,
+      images: [article.image],
     },
   };
 }
@@ -61,7 +48,6 @@ export default async function BlogArticle({ params }: PageProps) {
   if (!article) notFound();
 
   const relatedArticles = getRelatedArticles(article.slug, article.category, 3);
-  const imageUrl = getArticleImage(slug);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -83,7 +69,7 @@ export default async function BlogArticle({ params }: PageProps) {
     datePublished: article.date,
     dateModified: article.date,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://finanzasclarashoy.com/blog/${article.slug}` },
-    image: `https://finanzasclarashoy.com${imageUrl}`,
+    image: `https://finanzasclarashoy.com${article.image}`,
     keywords: article.keyword,
     articleSection: article.category,
     inLanguage: 'es',
@@ -141,7 +127,7 @@ export default async function BlogArticle({ params }: PageProps) {
 
         {/* Article Hero Image */}
         <div className="relative rounded-2xl overflow-hidden aspect-[21/9] mb-10 shadow-xl">
-          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${imageUrl})` }} />
+          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${article.image})` }} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
             <span className={`inline-block px-3 py-1 rounded-lg text-xs font-bold ${style.bg} ${style.text} mb-3`}>

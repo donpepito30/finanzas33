@@ -88,8 +88,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
           {/* Articles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-            {paginatedArticles.map((article, index) => (
-              <ArticleCard key={article.slug} article={article} index={index} />
+            {paginatedArticles.map((article) => (
+              <ArticleCard key={article.slug} article={article} index={0} />
             ))}
           </div>
 
@@ -137,13 +137,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
   // === DEFAULT HOMEPAGE (SEO-optimized magazine layout) ===
   const featuredArticle = articles.find(a => a.slug === FEATURED_SLUG) || articles[0];
-  const featuredIndex = articles.findIndex(a => a.slug === FEATURED_SLUG);
+
 
   // Trending articles (high-volume keywords)
   const trendingArticles = TRENDING_SLUGS
     .map(slug => articles.find(a => a.slug === slug))
     .filter(Boolean) as typeof articles;
-  const trendingIndices = TRENDING_SLUGS.map(slug => articles.findIndex(a => a.slug === slug));
 
   // Category sections - pick 2 articles per category
   const categorySections = categories.map(cat => ({
@@ -155,7 +154,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   // "Recently updated" section - 3 articles not yet shown
   const shownSlugs = new Set([FEATURED_SLUG, ...TRENDING_SLUGS, ...categorySections.flatMap(s => s.articles.map(a => a.slug))]);
   const recentExtras = articles.filter(a => !shownSlugs.has(a.slug)).slice(0, 3);
-  const recentExtraIndices = recentExtras.map(a => articles.findIndex(art => art.slug === a.slug));
+
 
   return (
     <>
@@ -230,7 +229,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <div className="grid lg:grid-cols-5 gap-6">
           {/* Main featured article - takes 3 columns */}
           <div className="lg:col-span-3">
-            <FeaturedArticle article={featuredArticle} index={featuredIndex} />
+            <FeaturedArticle article={featuredArticle} index={0} />
           </div>
           {/* Quick info sidebar */}
           <div className="lg:col-span-2 flex flex-col gap-4">
@@ -294,18 +293,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </div>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
-          {trendingArticles.map((article, idx) => {
-            const artIdx = trendingIndices[idx];
-            return (
+          {trendingArticles.map((article, idx) => (
               <div key={article.slug} className="group relative">
                 {/* Ranking number */}
                 <div className="absolute -top-3 -left-2 z-10 w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg text-white font-extrabold text-sm">
                   {idx + 1}
                 </div>
-                <ArticleCard article={article} index={artIdx} />
+                <ArticleCard article={article} index={0} />
               </div>
-            );
-          })}
+            ))}
         </div>
       </section>
 
@@ -343,12 +339,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
               </div>
               {/* Articles list */}
               <div className="p-4 space-y-1">
-                {catArticles.map((article) => {
-                  const artIdx = articles.findIndex(a => a.slug === article.slug);
-                  return (
-                    <CompactArticleCard key={article.slug} article={article} index={artIdx} />
-                  );
-                })}
+                {catArticles.map((article) => (
+                    <CompactArticleCard key={article.slug} article={article} index={0} />
+                  ))}
               </div>
             </div>
           ))}
@@ -377,8 +370,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {recentExtras.map((article, idx) => (
-              <ArticleCard key={article.slug} article={article} index={recentExtraIndices[idx]} />
+            {recentExtras.map((article) => (
+              <ArticleCard key={article.slug} article={article} index={0} />
             ))}
           </div>
         </section>

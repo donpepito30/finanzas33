@@ -2,15 +2,6 @@ import Link from 'next/link';
 import { Clock, ArrowRight } from 'lucide-react';
 import type { Article } from '@/lib/articles';
 
-const articleImages = [
-  '/images/article-1.jpg',
-  '/images/article-2.jpg',
-  '/images/article-3.jpg',
-  '/images/article-4.jpg',
-  '/images/article-5.jpg',
-  '/images/article-6.jpg',
-];
-
 const categoryStyles: Record<string, { bg: string; text: string; border: string }> = {
   'Inversión': { bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-300' },
   'Ahorro': { bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-amber-300' },
@@ -19,8 +10,7 @@ const categoryStyles: Record<string, { bg: string; text: string; border: string 
 };
 
 // Compact horizontal card for category sections
-export default function CompactArticleCard({ article, index }: { article: Article; index: number }) {
-  const imageUrl = articleImages[index % articleImages.length];
+export default function CompactArticleCard({ article }: { article: Article; index: number }) {
   const style = categoryStyles[article.category] || { bg: 'bg-slate-100', text: 'text-slate-800', border: 'border-slate-300' };
 
   return (
@@ -30,7 +20,7 @@ export default function CompactArticleCard({ article, index }: { article: Articl
         <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0">
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-            style={{ backgroundImage: `url(${imageUrl})` }}
+            style={{ backgroundImage: `url(${article.image})` }}
           />
         </div>
         {/* Content */}

@@ -93,3 +93,28 @@ Stage Summary:
 - Monetización: 11 zonas de anuncios estratégicas (homepage + article pages)
 - Internal linking: Category pages, related articles, calculadoras cross-linking
 - Build exitoso: Todas las rutas compiladas correctamente
+
+---
+Task ID: 4
+Agent: Main Agent
+Task: Generar imágenes únicas por artículo y eliminar imágenes genéricas repetidas
+
+Work Log:
+- Generé 20 imágenes únicas con IA (1344x768) temáticas para cada artículo financiero
+- Prompts diseñados sin caracteres chinos ni asiáticos, orientados a público latinoamericano
+- Imágenes generadas: invertir-bolsa, roi, mejores-inversiones, inflacion, salir-deudas, etfs, bitcoin, presupuesto, tarjetas, pensiones, interes-compuesto, cuentas-ahorro, diversificar, guia-fiscal, hipoteca, volatilidad, bonos, fondos-indexados, comprar-vivienda, autonomos
+- Agregué campo `image` a la interfaz Article en articles.ts
+- Asigné imagen única a cada uno de los 20 artículos
+- Actualicé ArticleCard.tsx para usar `article.image` directamente
+- Actualicé FeaturedArticle.tsx para usar `article.image` directamente
+- Actualicé CompactArticleCard.tsx para usar `article.image` directamente
+- Actualicé blog/[slug]/page.tsx para usar `article.image` en OG images y hero
+- Eliminé la dependencia del array genérico articleImages[6] que se repetía
+- Build exitoso: 33 páginas generadas correctamente
+
+Stage Summary:
+- 20 imágenes únicas generadas (ninguna con caracteres asiáticos)
+- Cada artículo tiene su propia imagen temática relevante
+- Componentes actualizados para usar article.image directamente
+- Imágenes antiguas genéricas (article-1.jpg a article-6.jpg) ya no se usan
+- Build exitoso
