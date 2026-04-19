@@ -17,9 +17,9 @@ const categoryIcons: Record<string, { icon: string; color: string; gradient: str
 // Curated featured articles for maximum SEO impact
 const FEATURED_SLUG = 'invertir-bolsa-desde-cero-guia-principiantes-2026';
 const TRENDING_SLUGS = [
-  'mejores-inversiones-2026-donde-poner-dinero',
-  'criptomonedas-2026-vale-pena-invertir-bitcoin',
-  'que-son-interes-compuesto-clave-jubilarte-millonario',
+  'como-enviar-remesas-latinoamerica-mejores-tasas-2026',
+  'fondo-emergencia-guia-completa-crearlo-2026',
+  'como-ahorrar-invertir-dolares-latinoamerica-2026',
 ];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ categoria?: string; page?: string }> }) {
@@ -214,7 +214,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             {/* Trust Signals */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-emerald-100/60 text-xs">
               <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Contenido verificado</span>
-              <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> +20 guías prácticas</span>
+              <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> +25 guías prácticas</span>
               <span className="flex items-center gap-1.5"><BookOpen className="w-3.5 h-3.5" /> Actualizado 2026</span>
             </div>
           </div>
