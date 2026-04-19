@@ -51,3 +51,45 @@ Stage Summary:
 - Categoría con paginación: /?categoria=X&page=N (6 por página)
 - Ya NO hay scroll infinito de 20 artículos
 - Build exitoso, todas las rutas retornan 200
+
+---
+Task ID: 3
+Agent: Main Agent
+Task: Rediseño completo orientado a SEO + Monetización AdTerra
+
+Work Log:
+- Creé componente AdBanner (src/components/AdBanner.tsx) con soporte para formatos: leaderboard (728x90), rectangle (300x250), halfpage (300x600), mobile-banner (320x50), in-feed (native)
+- AdBanner preparado para integración AdTerra con slot IDs, useEffect para inicialización, sticky positioning
+- Rediseñé homepage (page.tsx) con layout moderno tipo magazine:
+  1. Hero Section - H1 optimizado + Trust Signals (E-E-A-T)
+  2. Ad Zone: Top Leaderboard (above the fold)
+  3. Guía Destacada - Featured article + sidebar con topic clusters
+  4. Lo más buscado - 3 artículos trending con ranking (#1, #2, #3)
+  5. Ad Zone: In-Feed entre secciones
+  6. Explora por Categoría - 4 bloques (2 artículos cada uno)
+  7. Últimas Guías - 3 artículos adicionales (no repetidos)
+  8. Ad Zone: Leaderboard pre-CTA
+  9. Calculadoras CTA - Tool engagement
+  10. Newsletter - Lead capture
+  11. Ad Zone: Bottom Leaderboard
+- Añadí JSON-LD: WebSite schema + Organization schema en homepage
+- Rediseñé página de artículos (blog/[slug]/page.tsx):
+  1. Ad Zone: Top leaderboard
+  2. Breadcrumb SEO + E-E-A-T signals mejorados
+  3. Contenido dividido en 2 mitades con Ad Zone (rectangle) entre medio
+  4. Ad Zone: In-feed debajo del contenido
+  5. Related articles para internal linking
+  6. Sidebar sticky con ad zone (rectangle)
+  7. Ad Zone: Bottom leaderboard
+- Optimicé schema: Article con wordCount, author URL, publisher URL
+- Homepage muestra solo ~14 artículos curados (no los 20 en scroll infinito)
+- Estrategia de monetización: 6 zonas de anuncios en homepage, 5 en páginas de artículo
+- Build exitoso: 33 páginas generadas sin errores
+
+Stage Summary:
+- AdTerra-ready: Componente AdBanner con 6 formatos soportados
+- Homepage: Layout magazine moderno, ~14 artículos visibles (no scroll infinito)
+- SEO: JSON-LD (WebSite + Organization + Article + Breadcrumb), E-E-A-T signals, topic clusters
+- Monetización: 11 zonas de anuncios estratégicas (homepage + article pages)
+- Internal linking: Category pages, related articles, calculadoras cross-linking
+- Build exitoso: Todas las rutas compiladas correctamente

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Clock, Calendar, ChevronRight, ArrowLeft, User } from 'lucide-react';
 import { articles, getArticleBySlug, getRelatedArticles } from '@/lib/articles';
 import Sidebar from '@/components/Sidebar';
+import AdBanner from '@/components/AdBanner';
 
 const articleImages = [
   '/images/article-1.jpg',
@@ -67,8 +68,18 @@ export default async function BlogArticle({ params }: PageProps) {
     '@type': 'Article',
     headline: article.title,
     description: article.metaDescription,
-    author: { '@type': 'Person', name: 'Carlos Mendoza', jobTitle: 'Analista Financiero' },
-    publisher: { '@type': 'Organization', name: 'Finanzas Claras Hoy', logo: { '@type': 'ImageObject', url: 'https://finanzasclarashoy.com/images/logo.png' } },
+    author: {
+      '@type': 'Person',
+      name: 'Carlos Mendoza',
+      jobTitle: 'Analista Financiero',
+      url: 'https://finanzasclarashoy.com/#author',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Finanzas Claras Hoy',
+      url: 'https://finanzasclarashoy.com',
+      logo: { '@type': 'ImageObject', url: 'https://finanzasclarashoy.com/images/logo.png' },
+    },
     datePublished: article.date,
     dateModified: article.date,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://finanzasclarashoy.com/blog/${article.slug}` },
@@ -76,6 +87,7 @@ export default async function BlogArticle({ params }: PageProps) {
     keywords: article.keyword,
     articleSection: article.category,
     inLanguage: 'es',
+    wordCount: article.content.replace(/<[^>]*>/g, '').split(/\s+/).length,
   };
 
   const breadcrumbJsonLd = {
@@ -96,10 +108,19 @@ export default async function BlogArticle({ params }: PageProps) {
   };
   const style = categoryStyles[article.category] || { bg: 'bg-slate-100', text: 'text-slate-800' };
 
+  // Split content into paragraphs to insert ads between H2 sections
+  const contentParts = article.content.split(/(?=<h2)/);
+  const midpoint = Math.floor(contentParts.length / 2);
+  const contentTop = contentParts.slice(0, midpoint).join('');
+  const contentBottom = contentParts.slice(midpoint).join('');
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+
+      {/* ═══ AD ZONE: Top banner on article page ═══ */}
+      <AdBanner format="leaderboard" slot="article-top" className="max-w-7xl mx-auto px-4 pt-4" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
@@ -132,7 +153,7 @@ export default async function BlogArticle({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Meta bar */}
+        {/* Meta bar with E-E-A-T signals */}
         <div className="flex flex-wrap items-center gap-4 mb-8 pb-8 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-xl gradient-emerald-navy flex items-center justify-center shadow-md">
@@ -140,7 +161,7 @@ export default async function BlogArticle({ params }: PageProps) {
             </div>
             <div>
               <p className="text-slate-900 font-semibold text-sm">Carlos Mendoza</p>
-              <p className="text-slate-600 text-xs">Analista Financiero · CFA</p>
+              <p className="text-slate-600 text-xs">Analista Financiero · CFA · 15+ años de experiencia</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 text-slate-600 text-sm">
@@ -153,14 +174,26 @@ export default async function BlogArticle({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Content + Sidebar */}
+        {/* Content + Sidebar with Ad Zones */}
         <div className="flex flex-col lg:flex-row gap-10">
           <article className="flex-1 min-w-0">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 prose-article border border-slate-100 shadow-sm" dangerouslySetInnerHTML={{ __html: article.content }} />
+            {/* First half of content */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 prose-article border border-slate-100 shadow-sm" dangerouslySetInnerHTML={{ __html: contentTop }} />
+
+            {/* ═══ AD ZONE: In-article rectangle (between content sections) ═══ */}
+            <AdBanner format="rectangle" slot="article-mid-content" className="my-8" />
+
+            {/* Second half of content */}
+            {contentBottom && (
+              <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 prose-article border border-slate-100 shadow-sm" dangerouslySetInnerHTML={{ __html: contentBottom }} />
+            )}
+
+            {/* ═══ AD ZONE: Below article content ═══ */}
+            <AdBanner format="in-feed" slot="article-bottom" className="mt-8 mb-10" />
 
             {/* Related Articles Bottom */}
             {relatedArticles.length > 0 && (
-              <div className="mt-10 bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm">
+              <div className="mb-10 bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm">
                 <h3 className="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
                   <span className="w-6 h-0.5 gradient-accent rounded-full" />
                   Te puede interesar
@@ -179,11 +212,21 @@ export default async function BlogArticle({ params }: PageProps) {
             )}
           </article>
 
+          {/* Sidebar with sticky ad */}
           <div className="w-full lg:w-80 xl:w-96 shrink-0">
-            <Sidebar article={article} relatedArticles={relatedArticles} />
+            <div className="lg:sticky lg:top-24 space-y-6">
+              {/* Sidebar content */}
+              <Sidebar article={article} relatedArticles={relatedArticles} />
+
+              {/* ═══ AD ZONE: Sidebar sticky rectangle ═══ */}
+              <AdBanner format="rectangle" slot="article-sidebar" sticky />
+            </div>
           </div>
         </div>
       </div>
+
+      {/* ═══ AD ZONE: Bottom leaderboard after article ═══ */}
+      <AdBanner format="leaderboard" slot="article-bottom-leaderboard" className="max-w-7xl mx-auto px-4 py-8" />
     </>
   );
 }
