@@ -164,12 +164,22 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       {/* ═══════════════════════════════════════════
           SECTION 0: HERO — Main Value Proposition
           ═══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden gradient-hero" itemScope itemType="https://schema.org/WPHeader">
+      <section className="relative overflow-hidden" itemScope itemType="https://schema.org/WPHeader">
+        {/* Background image with Ken Burns effect */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-400/15 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-400/8 rounded-full blur-3xl" />
-          <div className="absolute inset-0 opacity-[0.04]" style={{
+          <div
+            className="hero-bg-image absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+          />
+          {/* Multi-layer gradient overlay for readability */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#064E3B]/90 via-[#047857]/80 to-[#0F172A]/92" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#064E3B]/70 via-transparent to-[#0F172A]/40" />
+          {/* Subtle light accents */}
+          <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-blue-400/8 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-400/5 rounded-full blur-3xl" />
+          {/* Grid texture */}
+          <div className="absolute inset-0 opacity-[0.03]" style={{
             backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
             backgroundSize: '60px 60px',
           }} />
