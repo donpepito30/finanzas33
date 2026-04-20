@@ -37,13 +37,13 @@ export default function ArticleCard({ article }: { article: Article; index: numb
           </div>
         </div>
         <div className="p-5">
-          <h2 className="font-bold text-slate-900 text-[15px] leading-snug line-clamp-2 group-hover:text-emerald-800 transition-colors duration-200">
+          <h2 className="font-bold text-slate-900 text-[15px] leading-snug line-clamp-2 group-hover:text-emerald-800 transition-colors duration-200 text-left">
             {article.title}
           </h2>
-          <p className="mt-2.5 text-slate-600 text-sm leading-relaxed line-clamp-2">
+          <p className="mt-2.5 text-slate-600 text-sm leading-relaxed line-clamp-2 text-left">
             {article.metaDescription}
           </p>
-          <div className="mt-4 flex items-center text-emerald-700 text-sm font-semibold">
+          <div className="mt-4 flex items-center text-emerald-700 text-sm font-semibold text-left">
             <span>Leer artículo</span>
             <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-300 group-hover:translate-x-2" />
           </div>

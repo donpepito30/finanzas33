@@ -21,7 +21,7 @@ export default function Sidebar({ article, relatedArticles }: SidebarProps) {
             <p className="text-emerald-700 text-sm font-medium">Analista Financiero</p>
           </div>
         </div>
-        <p className="text-slate-600 text-sm leading-relaxed mb-4">
+        <p className="text-slate-600 text-sm leading-relaxed mb-4 text-left">
           Consultor financiero con más de 15 años de experiencia en mercados internacionales.
           Certificado CFA y especialista en educación financiera personal.
         </p>
@@ -40,7 +40,7 @@ export default function Sidebar({ article, relatedArticles }: SidebarProps) {
           </div>
           <h4 className="font-bold text-slate-900">Calculadoras Financieras</h4>
         </div>
-        <p className="text-slate-600 text-sm mb-4">Herramientas gratuitas para calcular y planificar tus finanzas.</p>
+        <p className="text-slate-600 text-sm mb-4 text-left">Herramientas gratuitas para calcular y planificar tus finanzas.</p>
         <div className="space-y-2">
           <Link href="/calculadoras/interes-compuesto" className="flex items-center justify-between p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 transition-all duration-200 group border border-emerald-100">
             <div className="flex items-center gap-2.5">
@@ -83,7 +83,7 @@ export default function Sidebar({ article, relatedArticles }: SidebarProps) {
             <BookOpen className="w-5 h-5 text-amber-300" />
             <h4 className="font-bold text-white">Recurso Recomendado</h4>
           </div>
-          <p className="text-emerald-50/90 text-sm leading-relaxed mb-4">
+          <p className="text-emerald-50/90 text-sm leading-relaxed mb-4 text-left">
             La plataforma #1 de inversión automatizada. Empieza a invertir en fondos
             indexados globales desde solo 3€ al mes.
           </p>
@@ -117,7 +117,7 @@ export default function Sidebar({ article, relatedArticles }: SidebarProps) {
                 href={`/blog/${related.slug}`}
                 className="block p-3 rounded-xl hover:bg-emerald-50 transition-all duration-200 group border border-transparent hover:border-emerald-200"
               >
-                <h5 className="text-sm font-semibold text-slate-800 group-hover:text-emerald-800 transition-colors line-clamp-2 leading-snug">
+                <h5 className="text-sm font-semibold text-slate-800 group-hover:text-emerald-800 transition-colors line-clamp-2 leading-snug text-left">
                   {related.title}
                 </h5>
                 <p className="text-xs text-slate-600 mt-1.5">{related.readTime} · {related.category}</p>

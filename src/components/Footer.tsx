@@ -24,7 +24,7 @@ export default function Footer() {
                   <span className="text-[10px] font-bold tracking-widest uppercase text-amber-300 leading-none mt-0.5">Hoy</span>
                 </div>
               </Link>
-              <p className="text-emerald-100/80 text-sm leading-relaxed">
+              <p className="text-emerald-100/80 text-sm leading-relaxed text-left">
                 Tu fuente de confianza para educación financiera, inversión y ahorro. Contenido experto para tomar mejores decisiones con tu dinero.
               </p>
               <div className="flex gap-3 mt-6">
@@ -93,7 +93,7 @@ export default function Footer() {
 
           {/* Disclaimer & Copyright */}
           <div className="border-t border-white/15 mt-12 pt-8">
-            <p className="text-emerald-100/60 text-xs leading-relaxed mb-4">
+            <p className="text-emerald-100/60 text-xs leading-relaxed mb-4 text-left">
               <strong className="text-emerald-100/80">Aviso importante:</strong> La información contenida en este sitio web tiene fines puramente educativos e informativos y no constituye asesoramiento financiero, fiscal o legal. Las inversiones conllevan riesgos y el valor de tu inversión puede subir o bajar. Consulta siempre con un profesional cualificado antes de tomar decisiones financieras importantes.
             </p>
             <div className="flex flex-col sm:flex-row justify-between items-center gap-2">

@@ -28,10 +28,10 @@ export default function CompactArticleCard({ article }: { article: Article; inde
           <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${style.bg} ${style.text} border ${style.border} w-fit mb-1.5`}>
             {article.category}
           </span>
-          <h3 className="font-bold text-slate-900 text-sm leading-snug line-clamp-2 group-hover:text-emerald-800 transition-colors">
+          <h3 className="font-bold text-slate-900 text-sm leading-snug line-clamp-2 group-hover:text-emerald-800 transition-colors text-left">
             {article.title}
           </h3>
-          <div className="flex items-center gap-2 text-slate-500 text-xs mt-1.5">
+          <div className="flex items-center gap-2 text-slate-500 text-xs mt-1.5 text-left">
             <Clock className="w-3 h-3" />
             {article.readTime}
           </div>

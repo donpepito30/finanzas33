@@ -250,6 +250,9 @@ html {
   line-height: 1.85;
   color: #2D3748;
   font-size: 1.05rem;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 .prose-article ul, .prose-article ol {
   margin-bottom: 1.25rem;
@@ -260,6 +263,7 @@ html {
   line-height: 1.75;
   color: #2D3748;
   font-size: 1.05rem;
+  text-align: left;
 }
 .prose-article strong {
   color: #065F46;
@@ -415,4 +419,50 @@ html {
     animation: none;
     transform: none;
   }
+}
+
+/* ═══════════════════════════════════════════
+   HERO STATS COUNTER ANIMATION
+   ═══════════════════════════════════════════ */
+
+@keyframes count-up {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-stat {
+  animation: count-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+.hero-stat:nth-child(1) { animation-delay: 0.3s; }
+.hero-stat:nth-child(2) { animation-delay: 0.5s; }
+.hero-stat:nth-child(3) { animation-delay: 0.7s; }
+.hero-stat:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-animate-up {
+  animation: slide-up 0.7s ease-out forwards;
+  opacity: 0;
+}
+.hero-animate-up-delay-1 { animation-delay: 0.15s; }
+.hero-animate-up-delay-2 { animation-delay: 0.3s; }
+.hero-animate-up-delay-3 { animation-delay: 0.45s; }
+.hero-animate-up-delay-4 { animation-delay: 0.6s; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.hero-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  animation: pulse-ring 2s ease-out infinite;
 }

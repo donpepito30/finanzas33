@@ -162,7 +162,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
 
       {/* ═══════════════════════════════════════════
-          SECTION 0: HERO — Main Value Proposition
+          SECTION 0: HERO — Modern Magazine Style
           ═══════════════════════════════════════════ */}
       <section className="relative overflow-hidden" itemScope itemType="https://schema.org/WPHeader">
         {/* Background image with Ken Burns effect */}
@@ -172,49 +172,84 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
           />
           {/* Multi-layer gradient overlay for readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#064E3B]/90 via-[#047857]/80 to-[#0F172A]/92" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#064E3B]/70 via-transparent to-[#0F172A]/40" />
-          {/* Subtle light accents */}
-          <div className="absolute -top-20 -right-20 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-blue-400/8 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-400/5 rounded-full blur-3xl" />
-          {/* Grid texture */}
-          <div className="absolute inset-0 opacity-[0.03]" style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
+          <div className="absolute inset-0 bg-gradient-to-br from-[#064E3B]/92 via-[#047857]/82 to-[#0F172A]/94" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#064E3B]/60 via-transparent to-[#0F172A]/50" />
+          {/* Dynamic light accents */}
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-400/8 rounded-full blur-3xl" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-400/5 rounded-full blur-3xl" />
+          {/* Subtle geometric grid */}
+          <div className="absolute inset-0 opacity-[0.04]" style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)',
+            backgroundSize: '80px 80px',
           }} />
+          {/* Diagonal decorative line */}
+          <div className="absolute top-0 right-0 w-[1px] h-full bg-gradient-to-b from-transparent via-white/10 to-transparent rotate-[15deg] translate-x-[200px]" />
+          <div className="absolute top-0 right-0 w-[1px] h-full bg-gradient-to-b from-transparent via-white/5 to-transparent rotate-[15deg] translate-x-[350px]" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6 bg-white/15 backdrop-blur-sm border border-white/20 text-emerald-100">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              Guías actualizadas para 2026
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
+          <div className="max-w-7xl mx-auto">
+            {/* Top: Badge + Headline */}
+            <div className="max-w-3xl text-center mx-auto">
+              <div className="hero-animate-up inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-sm font-semibold mb-7 bg-white/[0.12] backdrop-blur-md border border-white/[0.18] text-emerald-100 shadow-lg shadow-black/10">
+                <span className="relative flex items-center justify-center">
+                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="absolute w-2 h-2 rounded-full bg-amber-400/40 animate-ping" />
+                </span>
+                Guías actualizadas para 2026
+              </div>
+              <h1 className="hero-animate-up hero-animate-up-delay-1 text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-extrabold text-white leading-[1.1] tracking-tight text-left sm:text-center">
+                Tu guía experta para{' '}
+                <span className="relative">
+                  <span className="relative z-10 gradient-text-gold">hacer crecer tu dinero</span>
+                  <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-gradient-to-r from-amber-400/80 via-amber-300 to-amber-400/80 rounded-full" />
+                </span>
+                {' '}en 2026
+              </h1>
+              <p className="hero-animate-up hero-animate-up-delay-2 mt-5 text-lg sm:text-xl text-emerald-50/85 leading-relaxed max-w-2xl mx-auto text-left sm:text-center">
+                Aprende a invertir, ahorrar y proteger tu patrimonio con guías prácticas escritas por analistas financieros.
+                Desde fondos indexados hasta criptomonedas, todo lo que necesitas para tomar mejores decisiones.
+              </p>
+              {/* CTA Buttons */}
+              <div className="hero-animate-up hero-animate-up-delay-3 mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="#articulos" className="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white text-emerald-800 font-bold rounded-2xl hover:bg-emerald-50 shadow-xl shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 text-sm">
+                  <BookOpen className="w-4 h-4" />
+                  Explorar Guías
+                  <span className="absolute inset-0 rounded-2xl bg-gradient-to-r from-emerald-200/0 via-emerald-200/20 to-emerald-200/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                </a>
+                <a href="#newsletter" className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white/[0.12] backdrop-blur-md text-white font-bold rounded-2xl border border-white/[0.22] hover:bg-white/[0.22] transition-all duration-300 text-sm">
+                  <Sparkles className="w-4 h-4" />
+                  Newsletter Gratuita
+                </a>
+              </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight">
-              Tu guía experta para hacer{' '}
-              <span className="relative">
-                <span className="relative z-10 gradient-text-gold">crecer tu dinero</span>
-              </span>
-              <br />en 2026
-            </h1>
-            <p className="mt-5 text-lg sm:text-xl text-emerald-50/90 leading-relaxed max-w-2xl mx-auto">
-              Aprende a invertir, ahorrar y proteger tu patrimonio con guías prácticas escritas por analistas financieros.
-              Desde fondos indexados hasta criptomonedas, todo lo que necesitas para tomar mejores decisiones.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="#articulos" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-emerald-800 font-bold rounded-2xl hover:bg-emerald-50 shadow-xl shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 text-sm">
-                <BookOpen className="w-4 h-4" />
-                Explorar Guías
-              </a>
-              <a href="#newsletter" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/15 backdrop-blur-sm text-white font-bold rounded-2xl border border-white/25 hover:bg-white/25 transition-all duration-300 text-sm">
-                <Sparkles className="w-4 h-4" />
-                Newsletter Gratuita
-              </a>
+
+            {/* Stats Bar - Modern glassmorphism cards */}
+            <div className="hero-animate-up hero-animate-up-delay-4 mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+              <div className="hero-stat bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/[0.12] text-center group hover:bg-white/[0.14] transition-all duration-300">
+                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">30+</div>
+                <div className="text-emerald-200/70 text-xs sm:text-sm font-medium">Guías Expertas</div>
+              </div>
+              <div className="hero-stat bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/[0.12] text-center group hover:bg-white/[0.14] transition-all duration-300">
+                <div className="text-2xl sm:text-3xl font-extrabold gradient-text-gold mb-1">4</div>
+                <div className="text-emerald-200/70 text-xs sm:text-sm font-medium">Categorías</div>
+              </div>
+              <div className="hero-stat bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/[0.12] text-center group hover:bg-white/[0.14] transition-all duration-300">
+                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">15+</div>
+                <div className="text-emerald-200/70 text-xs sm:text-sm font-medium">Años Experiencia</div>
+              </div>
+              <div className="hero-stat bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/[0.12] text-center group hover:bg-white/[0.14] transition-all duration-300">
+                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">100%</div>
+                <div className="text-emerald-200/70 text-xs sm:text-sm font-medium">Gratuito</div>
+              </div>
             </div>
-            {/* Trust Signals */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-emerald-100/60 text-xs">
+
+            {/* Trust bar at bottom */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-emerald-100/50 text-xs font-medium">
               <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Contenido verificado</span>
-              <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> +25 guías prácticas</span>
+              <span className="hidden sm:block w-1 h-1 rounded-full bg-emerald-100/30" />
+              <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> Certificado CFA</span>
+              <span className="hidden sm:block w-1 h-1 rounded-full bg-emerald-100/30" />
               <span className="flex items-center gap-1.5"><BookOpen className="w-3.5 h-3.5" /> Actualizado 2026</span>
             </div>
           </div>
@@ -234,7 +269,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
             <Flame className="w-4 h-4 text-white" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">Guía Destacada</h2>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 text-left">Guía Destacada</h2>
         </div>
         <div className="grid lg:grid-cols-5 gap-6">
           {/* Main featured article - takes 3 columns */}
@@ -297,8 +332,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
               <Flame className="w-4 h-4 text-white" />
             </div>
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">Lo más buscado</h2>
-              <p className="text-slate-500 text-xs mt-0.5">Las guías que más leen nuestros lectores</p>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 text-left">Lo más buscado</h2>
+              <p className="text-slate-500 text-xs mt-0.5 text-left">Las guías que más leen nuestros lectores</p>
             </div>
           </div>
         </div>
@@ -327,7 +362,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-3">
             <span className="w-8 h-0.5 gradient-accent rounded-full" />
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">Explora por Categoría</h2>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 text-left">Explora por Categoría</h2>
           </div>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -367,8 +402,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
             <div className="flex items-center gap-3">
               <span className="w-8 h-0.5 gradient-accent rounded-full" />
               <div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">Últimas Guías Publicadas</h2>
-                <p className="text-slate-500 text-xs mt-0.5">Contenido fresco para tomar mejores decisiones financieras</p>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 text-left">Últimas Guías Publicadas</h2>
+                <p className="text-slate-500 text-xs mt-0.5 text-left">Contenido fresco para tomar mejores decisiones financieras</p>
               </div>
             </div>
             <Link
@@ -404,7 +439,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 🧮 Calculadoras <span className="gradient-text-emerald">Financieras</span> Gratuitas
               </h3>
-              <p className="mt-2 text-slate-600 max-w-lg">
+              <p className="mt-2 text-slate-600 max-w-lg text-left">
                 Calcula tu interés compuesto, retorno de inversión, cuota hipotecaria y presupuesto 50/30/20 con nuestras herramientas interactivas. Sin registro, 100% gratis.
               </p>
               <div className="mt-4 flex flex-wrap gap-3 justify-center lg:justify-start">
@@ -439,7 +474,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             No te pierdas ningún consejo financiero
           </h2>
-          <p className="mt-3 text-emerald-100/80 max-w-lg mx-auto text-sm sm:text-base">
+          <p className="mt-3 text-emerald-100/80 max-w-lg mx-auto text-sm sm:text-base text-left">
             Suscríbete a nuestra newsletter semanal y recibe las mejores guías de inversión y ahorro directamente en tu correo. Sin spam, solo contenido de valor.
           </p>
           <NewsletterForm className="mt-7 max-w-md mx-auto" />
